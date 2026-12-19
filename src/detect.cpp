@@ -5,10 +5,10 @@ using namespace std;
 int main()
 { cout <<"OpenCV version:" << CV_VERSION << endl;
    //打印opencv版本，确认环境配置成功
-  Mat img=imread("1.jpg");
+  Mat img=imread("2.jpg");
    //先读取图片1.jpg
   if(img.empty()){
-    cout <<"你的图呢?你个人机,请把1.jpg放到 ~/icbk目录下"<<endl;
+    cout <<"你的图呢?你个人机,请把2.jpg放到 ~/icbk目录下"<<endl;
     return -1;
   }//如果图片没读进来(打印错误并推出)
   Mat hsv;
