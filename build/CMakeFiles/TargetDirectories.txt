@@ -1,0 +1,3 @@
+/home/lethe8/icbk/build/CMakeFiles/detect.dir
+/home/lethe8/icbk/build/CMakeFiles/edit_cache.dir
+/home/lethe8/icbk/build/CMakeFiles/rebuild_cache.dir
