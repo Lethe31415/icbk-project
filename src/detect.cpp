@@ -25,7 +25,7 @@ int main()
   for(size_t i=0;i<contours.size();i++)
   {double area=contourArea(contours[i]);//避免小噪点的干扰
    cout<<"轮廓"<<i<<"面积："<<area<<endl;
-   if(area<100)continue;
+   if(area<1000||area>5000)continue;
    Rect box=boundingRect(contours[i]);
    rectangle(img,box,Scalar(0,0,255),2);
    count++;
