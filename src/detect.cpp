@@ -21,21 +21,38 @@ int main()
   vector<Vec4i>hierarchy;
   findContours(mask,contours,hierarchy,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
   //找出每个白块的位置
-  int count=0;
   for(size_t i=0;i<contours.size();i++)
   {double area=contourArea(contours[i]);//避免小噪点的干扰
    cout<<"轮廓"<<i<<"面积："<<area<<endl;
-   if(area<1000||area>5000)continue;
-   Rect box=boundingRect(contours[i]);
-   rectangle(img,box,Scalar(0,0,255),2);
-   count++;
-   if(area>10000)//因为我发现两个挨着的弹丸会一起被一个框框住，所以我这样做是为了保证计算正确
-   count++;}
-   putText(img,"count:"+ to_string(count),
-           Point(20,50),FONT_HERSHEY_SIMPLEX,1,Scalar(255,0,0),2);
-   //标出数量
+   if(area<1000||area>5000){drawContours(mask,contours,i,Scalar(0),
+  FILLED);
+
+   }
+   }
+   Mat kernel=getStructuringElement(MORPH_ELLIPSE,Size(4,4));
+   Mat eroded;
+   erode(mask,eroded,kernel,Point(-1,-1),9);
+   findContours(eroded,contours,hierarchy,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
+   int count=0;
+   for(size_t i=0;i<contours.size();i++){
+    double area=contourArea(contours[i]);
+    if(area<10)continue;
+    double perimeter=arcLength(contours[i],true);
+    double circularity =4*CV_PI*area / (perimeter*perimeter);
+    if(circularity<0.2)continue;
+    Rect box=boundingRect(contours[i]);
+    box.x -=5;
+    box.y -=5;
+    box.width +=10;
+    box.height +=10;
+    rectangle(img,box,Scalar(0,0,255),2);
+    count++;
+   }
+   cout<<"弹丸数量："<<count<<endl;
   Mat miniimg;
   resize(img,miniimg,Size(0,0),0.4,0.4);
+  imshow("腐蚀前",mask);
+  imshow("腐蚀后",eroded);
   imshow("结果",miniimg);
    //原图+框.因为上一次图片没展示全，现在缩小
   waitKey(0);
