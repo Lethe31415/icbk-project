@@ -13,3 +13,6 @@ make
 ##运行方法
 cd ~/icbk
 ./build/detect
+##已实现功能
+-图片读取与显示
+-HSV 绿色区域提取
