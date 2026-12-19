@@ -29,7 +29,7 @@ int main()
    Rect box=boundingRect(contours[i]);
    rectangle(img,box,Scalar(0,0,255),2);
    count++;
-   if(area>10000)
+   if(area>10000)//因为我发现两个挨着的弹丸会一起被一个框框住，所以我这样做是为了保证计算正确
    count++;}
    putText(img,"count:"+ to_string(count),
            Point(20,50),FONT_HERSHEY_SIMPLEX,1,Scalar(255,0,0),2);
