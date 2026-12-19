@@ -5,7 +5,7 @@ using namespace std;
 int main()
 { cout <<"OpenCV version:" << CV_VERSION << endl;
    //打印opencv版本，确认环境配置成功
-  Mat img = cv::imread("1.jpg");
+  Mat img=imread("1.jpg");
    //先读取图片1.jpg
   if(img.empty()){
     cout <<"你的图呢?你个人机,请把1.jpg放到 ~/icbk目录下"<<endl;
@@ -23,17 +23,21 @@ int main()
   //找出每个白块的位置
   int count=0;
   for(size_t i=0;i<contours.size();i++)
-  {double area=contourArea(contours[i]);
+  {double area=contourArea(contours[i]);//避免小噪点的干扰
    cout<<"轮廓"<<i<<"面积："<<area<<endl;
    if(area<100)continue;
    Rect box=boundingRect(contours[i]);
    rectangle(img,box,Scalar(0,0,255),2);
+   count++;
+   if(area>10000)
    count++;}
    putText(img,"count:"+ to_string(count),
            Point(20,50),FONT_HERSHEY_SIMPLEX,1,Scalar(255,0,0),2);
    //标出数量
-  imshow("结果",img);
-   //原图+框
+  Mat miniimg;
+  resize(img,miniimg,Size(0,0),0.4,0.4);
+  imshow("结果",miniimg);
+   //原图+框.因为上一次图片没展示全，现在缩小
   waitKey(0);
   destroyAllWindows();
   cout<<"收工!"<<endl;
