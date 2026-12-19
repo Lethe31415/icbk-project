@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.10)
+project(icbk_detect)
+find_package(OpenCV REQUIRED)
+add_executable(detect src/detect.cpp)
+target_link_libraries(detect ${OpenCV_LIBS})
