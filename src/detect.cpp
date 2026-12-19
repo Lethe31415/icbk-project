@@ -6,7 +6,7 @@ int main()
 { cout <<"OpenCV version:" << CV_VERSION << endl;
    //打印opencv版本，确认环境配置成功
   Mat img = cv::imread("1.jpg");
-   //先把图片1.jpg请进来,清不动就罢工
+   //先读取图片1.jpg
   if(img.empty()){
     cout <<"你的图呢?你个人机,请把1.jpg放到 ~/icbk目录下"<<endl;
     return -1;
@@ -17,9 +17,23 @@ int main()
   Mat mask;
   inRange(hsv,cv::Scalar(20,50,50),cv::Scalar(85,255,255),mask);
   //扣出绿色：在hsv里把下限到上限范围内的像素变白，其余变黑
-  imshow("image",img);
-  imshow("抠出来的绿色",mask);
-   //打开两个窗口看看效果
+  vector<vector<Point>>contours;
+  vector<Vec4i>hierarchy;
+  findContours(mask,contours,hierarchy,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
+  //找出每个白块的位置
+  int count=0;
+  for(size_t i=0;i<contours.size();i++)
+  {double area=contourArea(contours[i]);
+   cout<<"轮廓"<<i<<"面积："<<area<<endl;
+   if(area<100)continue;
+   Rect box=boundingRect(contours[i]);
+   rectangle(img,box,Scalar(0,0,255),2);
+   count++;}
+   putText(img,"count:"+ to_string(count),
+           Point(20,50),FONT_HERSHEY_SIMPLEX,1,Scalar(255,0,0),2);
+   //标出数量
+  imshow("结果",img);
+   //原图+框
   waitKey(0);
   destroyAllWindows();
   cout<<"收工!"<<endl;
