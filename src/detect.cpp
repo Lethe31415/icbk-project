@@ -4,16 +4,13 @@ using namespace cv;
 using namespace std;
 int main()
 { cout <<"OpenCV version:" << CV_VERSION << endl;
-   //打印opencv版本，确认环境配置成功
-  Mat img=imread("2.jpg");
-   //先读取图片1.jpg
+  Mat img=imread("3.jpg");
   if(img.empty()){
-    cout <<"你的图呢?你个人机,请把2.jpg放到 ~/icbk目录下"<<endl;
+    cout <<"你的图呢?你个人机,请把图放到 ~/icbk目录下"<<endl;
     return -1;
-  }//如果图片没读进来(打印错误并推出)
+  }
   Mat hsv;
   cvtColor(img,hsv,COLOR_BGR2HSV);
-  //BGR转HSV(换颜色坐标)，因为绿色在HSV里好框
   Mat mask;
   inRange(hsv,Scalar(20,50,50),Scalar(85,255,255),mask);
   //扣出绿色：在hsv里把下限到上限范围内的像素变白，其余变黑
@@ -24,13 +21,11 @@ int main()
   for(size_t i=0;i<contours.size();i++)
   {double area=contourArea(contours[i]);//避免小噪点的干扰
    cout<<"轮廓"<<i<<"面积："<<area<<endl;
-   if(area<1000||area>5000){drawContours(mask,contours,i,Scalar(0),
-  FILLED);
+   if(area<500||area>5000){drawContours(mask,contours,i,Scalar(0),FILLED);}
    }
-   }
-   Mat kernel=getStructuringElement(MORPH_ELLIPSE,Size(4,4));
+   Mat kernel=getStructuringElement(MORPH_ELLIPSE,Size(3,3));
    Mat eroded;
-   erode(mask,eroded,kernel,Point(-1,-1),9);
+   erode(mask,eroded,kernel,Point(-1,-1),11);
    findContours(eroded,contours,hierarchy,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
    int count=0;
    for(size_t i=0;i<contours.size();i++){
@@ -38,12 +33,9 @@ int main()
     if(area<10)continue;
     double perimeter=arcLength(contours[i],true);
     double circularity =4*CV_PI*area / (perimeter*perimeter);
-    if(circularity<0.2)continue;
+    if(circularity<0.5)continue;
     Rect box=boundingRect(contours[i]);
-    box.x -=5;
-    box.y -=5;
-    box.width +=10;
-    box.height +=10;
+    box.x -=5;box.y -=5;box.width +=10;box.height +=10;
     rectangle(img,box,Scalar(0,0,255),2);
     count++;
    }
