@@ -12,10 +12,10 @@ int main()
     return -1;
   }//如果图片没读进来(打印错误并推出)
   Mat hsv;
-  cvtColor(img,hsv,cv::COLOR_BGR2HSV);
+  cvtColor(img,hsv,COLOR_BGR2HSV);
   //BGR转HSV(换颜色坐标)，因为绿色在HSV里好框
   Mat mask;
-  inRange(hsv,cv::Scalar(20,50,50),cv::Scalar(85,255,255),mask);
+  inRange(hsv,Scalar(20,50,50),Scalar(85,255,255),mask);
   //扣出绿色：在hsv里把下限到上限范围内的像素变白，其余变黑
   vector<vector<Point>>contours;
   vector<Vec4i>hierarchy;
@@ -26,7 +26,6 @@ int main()
    cout<<"轮廓"<<i<<"面积："<<area<<endl;
    if(area<1000||area>5000){drawContours(mask,contours,i,Scalar(0),
   FILLED);
-
    }
    }
    Mat kernel=getStructuringElement(MORPH_ELLIPSE,Size(4,4));
@@ -49,6 +48,8 @@ int main()
     count++;
    }
    cout<<"弹丸数量："<<count<<endl;
+   putText(img,"count:"+ to_string(count),
+           Point(20,50),FONT_HERSHEY_SIMPLEX,1,Scalar(255,0,0),2);
   Mat miniimg;
   resize(img,miniimg,Size(0,0),0.4,0.4);
   imshow("腐蚀前",mask);
