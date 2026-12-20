@@ -12,7 +12,7 @@ int main()
   Mat hsv;
   cvtColor(img,hsv,COLOR_BGR2HSV);
   Mat mask;
-  inRange(hsv,Scalar(20,50,50),Scalar(85,255,255),mask);
+  inRange(hsv,Scalar(20,50,50),Scalar(85,255,220),mask);
   //扣出绿色：在hsv里把下限到上限范围内的像素变白，其余变黑
   vector<vector<Point>>contours;
   vector<Vec4i>hierarchy;
@@ -23,9 +23,10 @@ int main()
    cout<<"轮廓"<<i<<"面积："<<area<<endl;
    if(area<500||area>5000){drawContours(mask,contours,i,Scalar(0),FILLED);}
    }
-   Mat kernel=getStructuringElement(MORPH_ELLIPSE,Size(3,3));
+   Mat kernel=getStructuringElement(MORPH_ELLIPSE,Size(2,2));
    Mat eroded;
-   erode(mask,eroded,kernel,Point(-1,-1),11);
+   erode(mask,eroded,kernel,Point(-1,-1),20);
+   dilate(eroded,eroded,kernel,Point(-1,-1),2);
    findContours(eroded,contours,hierarchy,RETR_EXTERNAL,CHAIN_APPROX_SIMPLE);
    int count=0;
    for(size_t i=0;i<contours.size();i++){
@@ -35,7 +36,7 @@ int main()
     double circularity =4*CV_PI*area / (perimeter*perimeter);
     if(circularity<0.5)continue;
     Rect box=boundingRect(contours[i]);
-    box.x -=5;box.y -=5;box.width +=10;box.height +=10;
+    box.x -=20;box.y -=15;box.width +=20;box.height +=20;
     rectangle(img,box,Scalar(0,0,255),2);
     count++;
    }
